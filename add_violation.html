@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="POST">
+    <input type="text" name="vehicle" placeholder="Vehicle Number" class="form-control mb-2" required>
+    <input type="text" name="vtype" placeholder="Violation Type" class="form-control mb-2" required>
+    <input type="text" name="location" placeholder="Location" class="form-control mb-2" required>
+    <input type="date" name="date" class="form-control mb-2" required>
+    <input type="number" name="fine" placeholder="Fine Amount" class="form-control mb-2" required>
+    <button class="btn btn-danger">Submit</button>
+</form>
+{% endblock %}

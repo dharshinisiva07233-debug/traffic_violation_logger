@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>All Violations</h3>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Vehicle</th>
+<th>Violation</th>
+<th>Fine</th>
+<th>Status</th>
+<th>QR</th>
+<th>Action</th>
+</tr>
+
+{% for v in violations %}
+
+<tr>
+
+<td>{{ v.id }}</td>
+<td>{{ v.vehicle_number }}</td>
+<td>{{ v.violation_type }}</td>
+<td>₹{{ v.fine_amount }}</td>
+<td>{{ v.status }}</td>
+
+<td>
+<img src="{{ url_for('static', filename='qr_codes/qr_' + v.id|string + '.png') }}" width="80">
+</td>
+
+<td>
+
+{% if v.status == "Unpaid" %}
+<a class="btn" href="/pay/{{v.id}}">Mark Paid</a>
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
